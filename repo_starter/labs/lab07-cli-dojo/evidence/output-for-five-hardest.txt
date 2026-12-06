@@ -1,0 +1,135 @@
+=== 13: who listens on port 135 ===
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       596
+  TCP    [::]:135               [::]:0                 LISTENING       596
+=== 16: svchost and its services ===
+
+Image Name                     PID Services
+========================= ======== ============================================
+svchost.exe                    996 BrokerInfrastructure, DcomLaunch, PlugPlay,
+                                   Power, SystemEventsBroker
+svchost.exe                    596 RpcEptMapper, RpcSs
+svchost.exe                    884 LSM
+svchost.exe                   1172 BDESVC
+svchost.exe                   1180 CryptSvc
+svchost.exe                   1276 NcbService
+svchost.exe                   1284 CoreMessagingRegistrar
+svchost.exe                   1292 lmhosts
+svchost.exe                   1348 TimeBrokerSvc
+svchost.exe                   1392 AppIDSvc
+svchost.exe                   1520 Schedule
+svchost.exe                   1536 DispBrokerDesktopSvc
+svchost.exe                   1556 ProfSvc
+svchost.exe                   1624 nsi
+svchost.exe                   1724 netprofm
+svchost.exe                   1740 UserManager
+svchost.exe                   2004 Dnscache
+svchost.exe                   1692 EventLog
+svchost.exe                   2168 Dhcp
+svchost.exe                   2200 EventSystem
+svchost.exe                   2228 SysMain
+svchost.exe                   2244 Themes
+svchost.exe                   2356 StateRepository
+svchost.exe                   2388 SENS
+svchost.exe                   2444 FontCache
+svchost.exe                   2460 WinHttpAutoProxySvc
+svchost.exe                   2512 AudioEndpointBuilder
+svchost.exe                   2656 Audiosrv
+svchost.exe                   2708 TextInputManagementService
+svchost.exe                   2776 DusmSvc
+svchost.exe                   2812 Wcmsvc
+svchost.exe                   2884 ShellHWDetection
+svchost.exe                   3048 BFE, mpssvc
+svchost.exe                   2180 LanmanWorkstation
+svchost.exe                   3108 AppXSvc
+svchost.exe                   3280 camsvc
+svchost.exe                   3288 DiagTrack
+svchost.exe                   3300 DPS
+svchost.exe                   3316 iphlpsvc
+svchost.exe                   3372 LanmanServer
+svchost.exe                   3456 TrkWks
+svchost.exe                   3464 Winmgmt
+svchost.exe                   3492 WpnService
+svchost.exe                   3552 WSAIFabricSvc
+svchost.exe                   3848 RmSvc
+svchost.exe                   4372 webthreatdefsvc
+svchost.exe                   4396 Appinfo
+svchost.exe                   4556 CDPUserSvc_45c13
+svchost.exe                   4608 webthreatdefusersvc_45c13
+svchost.exe                   4672 WpnUserService_45c13
+svchost.exe                   4704 TokenBroker
+svchost.exe                   4988 CDPSvc
+svchost.exe                   5132 WdiSystemHost
+svchost.exe                   5168 cbdhsvc_45c13
+svchost.exe                   5328 PcaSvc
+svchost.exe                   5908 UdkUserSvc_45c13
+svchost.exe                   6196 InstallService
+svchost.exe                   6844 LicenseManager
+svchost.exe                   6980 wuauserv
+svchost.exe                   7740 UsoSvc
+svchost.exe                   8664 BITS
+svchost.exe                   8768 SSDPSRV
+svchost.exe                   8620 DoSvc
+svchost.exe                   7772 StorSvc
+svchost.exe                   7816 InventorySvc
+svchost.exe                   8564 W32Time
+svchost.exe                   7760 whesvc
+svchost.exe                   1072 wscsvc
+svchost.exe                   2308 lfsvc
+svchost.exe                   1484 wuqisvc
+svchost.exe                   9028 gpsvc
+=== 17: logs changed in the last 7 days ===
+
+"C:\Windows\Logs\IsolationSession.log" 12/6/2026
+"C:\Windows\Logs\MeasuredBoot" 12/6/2026
+"C:\Windows\Logs\SIH" 12/6/2026
+"C:\Windows\Logs\StorGroupPolicy.log" 12/6/2026
+"C:\Windows\Logs\waasmedic" 12/6/2026
+"C:\Windows\Logs\WindowsUpdate" 12/6/2026
+"C:\Windows\Logs\CBS\CBS.log" 12/6/2026
+"C:\Windows\Logs\DISM\dism.log" 12/6/2026
+"C:\Windows\Logs\MeasuredBoot\0000000012-0000000000.json" 12/6/2026
+"C:\Windows\Logs\MeasuredBoot\0000000012-0000000000.log" 12/6/2026
+"C:\Windows\Logs\NetSetup\service.0.etl" 12/6/2026
+"C:\Windows\Logs\SIH\SIH.20261206.165554.238.1.etl" 12/6/2026
+"C:\Windows\Logs\waasmedic\waasmedic.20261206_095530_236.etl" 12/6/2026
+"C:\Windows\Logs\waasmedic\waasmedic.20261206_105740_314.etl" 12/6/2026
+"C:\Windows\Logs\waasmedic\waasmedic.20261206_110020_438.etl" 12/6/2026
+"C:\Windows\Logs\waasmedic\waasmedic.20261206_110249_481.etl" 12/6/2026
+"C:\Windows\Logs\waasmedic\waasmedic.20261206_110621_505.etl" 12/6/2026
+"C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261206.165553.683.1.etl" 12/6/2026
+"C:\Windows\Logs\WindowsUpdate\WindowsUpdate.20261206.165553.683.2.etl" 12/6/2026
+=== 18: last boot time ===
+System Boot Time:              12/6/2026, 4:54:24 PM
+=== 19: robocopy log ===
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 6, 2026 5:11:53 PM
+   Source : C:\dojo\
+     Dest : C:\dojo-copy\
+
+    Files : *.*
+
+Exc Files : *.txt
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+                           1    C:\dojo\
+                           0    C:\dojo\a\
+                           0    C:\dojo\a\b\
+                           0    C:\dojo\a\b\c\
+                           0    C:\dojo\evidence\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         5         0         5         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :        34         0        34         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, December 6, 2026 5:11:53 PM
+
