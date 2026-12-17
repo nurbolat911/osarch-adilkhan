@@ -1,4 +1,3 @@
-$t = @'
 # Lab 8: Bandit 0 to 12, and my first bash script
 
 Pair: Nurbolat Adilkhan (worked alone) · Date: December 2026
@@ -43,6 +42,3 @@ Pair: Nurbolat Adilkhan (worked alone) · Date: December 2026
 - scripts/bandit.sh: Claude (Anthropic) wrote the first version of the script and explained each line. I tested it, ran ShellCheck on it and ran it against the game myself.
 - Levels 0 to 12 (the Levels table): Claude gave hints about which commands to read about and, on some levels, suggested the command and explained its parts. I ran every command on the Bandit server myself, found the passwords myself and kept them in a private file outside the repository.
 - README.md: Claude drafted the table and the section texts, and I checked them against what I did.
-'@
-[IO.File]::WriteAllText("$PWD\repo_starter\labs\lab08-bandit\README.md", $t, (New-Object Text.UTF8Encoding $false))
-Get-Content repo_starter\labs\lab08-bandit\README.md -TotalCount 6
