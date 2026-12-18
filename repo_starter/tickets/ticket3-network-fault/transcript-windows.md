@@ -1,0 +1,41 @@
+# Transcript: Windows
+
+Done by: Nurbolat Adilkhan. Windows 11 guest, Command Prompt only.
+
+| Command | Expected | Got | Concluded |
+|---------|----------|-----|-----------|
+| netsh interface show interface | the adapter Ethernet is enabled and connected | Enabled, Connected, Dedicated | the adapter is up, so layer 1 is fine and the fault is higher |
+| ipconfig /all | address 10.0.2.x, mask 255.255.255.0, gateway 10.0.2.1 | 10.0.2.4/24 by DHCP, gateway 10.0.2.1, DNS 172.20.10.1 | the address and the gateway look right; I need to compare with the file from before the fault |
+| fc windows-ipconfig-before-fault.txt windows-ipconfig-after-fault.txt | some line changed | only the lease times differ | dead end: the address, gateway and DNS server were not changed, so the fault is somewhere else |
+| ping 10.0.2.1 | replies from the gateway | General failure x4, 100% loss | the packet is not even sent: Windows drops it on the machine itself, so it is a local filter or a broken route, not the network |
+| ping 8.8.8.8 | replies | General failure x4 | the same as the gateway, so it is not about the internet side |
+| ping google.com | replies | could not find host | dead end for now: the name lookup also cannot leave the machine, so I do not start with DNS |
+| route print, then fc windows-route-before-fault.txt windows-route-after-fault.txt | a changed or missing route | no differences | dead end: routing was not changed, so the local block must be a filter (the firewall) |
+| netsh advfirewall show allprofiles | BlockInbound,AllowOutbound as normal; BlockOutbound would explain the fault | all three profiles ON with BlockInbound,AllowOutbound | dead end for the default policy: outgoing traffic is allowed by default, so I look for a single outbound block rule |
+| netsh advfirewall firewall show rule name=all dir=out > out-rules.txt, then findstr /n /i "Block" out-rules.txt | no outbound block rules, or one that explains the fault | one rule with Action: Block (line 12) | a candidate: one outbound block rule; I need to see what it covers |
+| more out-rules.txt | the block rule is narrow or belongs to a Windows group | "Delivery Optimization (Outbound)": Out, Block, any protocol, any remote IP, all profiles, empty Grouping | this is the fault: a rule dressed up as a Windows rule blocks all outgoing traffic, which is why ping says General failure |
+| netsh advfirewall firewall show rule name="Delivery Optimization (Outbound)" | one rule with this name | one rule, same settings | safe to change it by name, no real Windows rule has the same name |
+| netsh advfirewall firewall set rule name="Delivery Optimization (Outbound)" new enable=no | the rule is switched off | "The requested operation requires elevation (Run as administrator)" | dead end: a normal Command Prompt cannot change firewall rules; I need an Administrator window |
+| ping 10.0.2.1, ping 8.8.8.8, ping google.com | still failing, because the rule was not changed | General failure, could not find host | as expected: nothing changed yet |
+| powershell -Command "Start-Process cmd -Verb RunAs", then in the Administrator window: netsh advfirewall firewall set rule name="Delivery Optimization (Outbound)" new enable=no | the rule is switched off | Updated 1 rule(s). Ok. | the rule is now disabled |
+| ping 10.0.2.1, ping 8.8.8.8, ping google.com | replies, if this rule was the cause | still General failure on both pings, google.com not found | dead end: this rule was not the cause (or not the only one); something else still drops packets on the machine |
+| netsh advfirewall set allprofiles state off, ping 10.0.2.1, netsh advfirewall set allprofiles state on (a one-minute test, not a fix) | replies, if the local firewall rules were the cause | still General failure; firewall turned back on | the local firewall rules are not the cause; the block is somewhere else on the machine |
+| netsh interface ipv4 show interfaces, netsh interface ipv4 show subinterfaces | Ethernet connected, MTU 1500 | Ethernet connected, MTU 1500, Bytes Out 89802 | dead end: the interface and its MTU are normal |
+| arp -a | an entry for the gateway 10.0.2.1 | 10.0.2.1 = 52-54-00-12-35-00, dynamic | the machine did talk to the gateway at layer 2, so the cable and ARP work; the drop happens above that |
+| netsh advfirewall consec show rule name=all | no rules | No rules match | dead end: no IPsec connection security rules |
+| netsh ipsec static show all | no policies | No Policies in Policy Store | dead end: no old IPsec policy |
+| reg query HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall /s | no group policy firewall settings | the key does not exist | dead end: no hidden firewall rules from group policy |
+| netsh advfirewall firewall show rule name="Delivery Optimization (Outbound)" | Enabled: Yes again, if something switches it back on | Enabled: No | dead end: nothing re-enabled the rule |
+| ping 127.0.0.1, ping 10.0.2.4 | replies | both reply, 0% loss | the IP stack and ICMP work inside the machine; only packets that leave through the network adapter are dropped |
+| schtasks /query /fo LIST /v > %TEMP%\tasks.txt, then findstr /i "netsh powershell .ps1 .bat .cmd" %TEMP%\tasks.txt | a task that runs netsh or a script to break the network | only hpatchmonTask.cmd (three times) | probably the Windows hotpatch monitor, not the fault; I check its content to be sure |
+| type %systemroot%\system32\hpatchmonTask.cmd | network or firewall commands, if it is the fault | it only checks hotpatches, VBS and the hpatchmon service | dead end: a normal Windows task, not related to the network |
+| netsh wfp show filters file=%TEMP%\filters.xml, then findstr /i "Delivery" %TEMP%\filters.xml | a filter named like the outbound decoy rule | only the normal Delivery Optimization inbound filters (TCP-In, UDP-In) | dead end: the disabled decoy rule is gone from the filtering layer; the block that is left has a different name |
+| auditpol /set /subcategory:"Filtering Platform Packet Drop" /failure:enable, the same for "Filtering Platform Connection", then ping 10.0.2.1 | General failure again, and a drop event that names the filter | 4 replies from 10.0.2.1, 0% loss | the gateway answers now; the filtering layer no longer has the decoy rule (previous row), so the disabled rule was most likely the cause and the earlier pings ran before the change was fully applied. I need to prove it |
+| wevtutil qe Security /q:"*[System[(EventID=5152 or EventID=5157)]]" /c:2 /rd:true /f:text | drop events | no events | nothing is being dropped any more |
+| ping 8.8.8.8, ping google.com | replies | both reply, google.com resolves to 142.251.14.139 | the internet by IP and name resolution work again with the decoy rule switched off |
+| netsh advfirewall firewall set rule name="Delivery Optimization (Outbound)" new enable=yes, then ping 10.0.2.1 | General failure again, if this rule is the cause | General failure x4, 100% loss | proof: switching the rule on breaks the network again |
+| netsh advfirewall firewall set rule name="Delivery Optimization (Outbound)" new enable=no, then ping 10.0.2.1 | replies | 4 replies, 0% loss | proof: switching it off fixes it. Root cause: the outbound block rule "Delivery Optimization (Outbound)". The first time I switched it off, the pings right after still failed, so I wrongly ruled it out and lost time on other layers |
+| netsh advfirewall firewall delete rule name="Delivery Optimization (Outbound)" | the rule is removed from the firewall configuration | removed (confirmed after the reboot, next rows) | the real fix: the rule is deleted, not only switched off, so it cannot be switched on again |
+| shutdown /r /t 0 | the machine restarts | restarted | test that the fix survives a restart |
+| after the reboot: netsh advfirewall firewall show rule name="Delivery Optimization (Outbound)" > windows-after-reboot.txt | no such rule | No rules match the specified criteria | the rule did not come back after the restart |
+| after the reboot: ping 10.0.2.1, ping 8.8.8.8, ping google.com >> windows-after-reboot.txt | replies from all three | all three 4/4, 0% loss; google.com resolves to 142.251.14.102 | fixed and it survives a restart: the gateway, the internet by IP and names all work ([evidence](evidence/windows-after-reboot.txt)) |
