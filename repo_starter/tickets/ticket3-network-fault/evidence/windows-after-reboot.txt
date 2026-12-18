@@ -1,0 +1,36 @@
+
+No rules match the specified criteria.
+
+
+Pinging 10.0.2.1 with 32 bytes of data:
+Reply from 10.0.2.1: bytes=32 time=1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.0.2.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=174ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=124ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=151ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=146ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 124ms, Maximum = 174ms, Average = 148ms
+
+Pinging google.com [142.251.14.102] with 32 bytes of data:
+Reply from 142.251.14.102: bytes=32 time=146ms TTL=128
+Reply from 142.251.14.102: bytes=32 time=141ms TTL=128
+Reply from 142.251.14.102: bytes=32 time=130ms TTL=128
+Reply from 142.251.14.102: bytes=32 time=176ms TTL=128
+
+Ping statistics for 142.251.14.102:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 130ms, Maximum = 176ms, Average = 148ms
