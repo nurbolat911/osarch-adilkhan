@@ -1,0 +1,2 @@
+total 4
+-rw------- 1 root root 92 Dec 18 07:12 00-installer-config.yaml

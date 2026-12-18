@@ -1,0 +1,9 @@
+PING google.com (172.217.20.174) 56(84) bytes of data.
+64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=1 ttl=64 time=81.2 ms
+64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=2 ttl=64 time=111 ms
+64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=3 ttl=64 time=85.4 ms
+64 bytes from waw02s07-in-f14.1e100.net (172.217.20.174): icmp_seq=4 ttl=64 time=84.2 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 5899ms
+rtt min/avg/max/mdev = 81.224/90.505/111.153/12.018 ms

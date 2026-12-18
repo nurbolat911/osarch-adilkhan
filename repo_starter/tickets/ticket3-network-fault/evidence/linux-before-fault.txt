@@ -1,0 +1,36 @@
+﻿$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.3/24 metric 100 fe80::a00:27ff:fef6:b791/64 
+
+$ ip route
+default via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.3 metric 100 
+1.0.0.1 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.3 metric 100 
+1.1.1.1 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.3 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.3 metric 100 
+10.0.2.1 dev enp0s3 proto dhcp scope link src 10.0.2.3 metric 100 
+
+$ resolvectl dns
+Global:
+Link 2 (enp0s3): 1.1.1.1 1.0.0.1
+
+$ ping -c 4 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=88.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=82.5 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=90.4 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=64 time=100 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 82.533/90.525/100.426/6.427 ms
+
+$ ping -c 4 google.com
+PING google.com (108.177.14.100) 56(84) bytes of data.
+64 bytes from lt-in-f100.1e100.net (108.177.14.100): icmp_seq=1 ttl=64 time=162 ms
+64 bytes from lt-in-f100.1e100.net (108.177.14.100): icmp_seq=2 ttl=64 time=104 ms
+64 bytes from lt-in-f100.1e100.net (108.177.14.100): icmp_seq=3 ttl=64 time=188 ms
+64 bytes from lt-in-f100.1e100.net (108.177.14.100): icmp_seq=4 ttl=64 time=95.0 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3017ms
+rtt min/avg/max/mdev = 95.019/137.178/187.889/39.072 ms

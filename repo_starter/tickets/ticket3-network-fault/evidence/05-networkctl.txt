@@ -1,0 +1,5 @@
+IDX LINK   TYPE     OPERATIONAL SETUP
+  1 lo     loopback carrier     unmanaged
+  2 enp0s3 ether    off         configuring
+
+2 links listed.
