@@ -36,7 +36,7 @@
 
 ## Tool of the Week
 
-Week __ — `____` : [tools/____.md](tools/)
+Week 11 — `Wireshark` : [tools/wireshark.md](tools/wireshark.md)
 
 ## Use of AI assistants
 
@@ -47,6 +47,7 @@ Week __ — `____` : [tools/____.md](tools/)
 | Lab 5 (encoding) | Claude (Claude Code) | explained the task, checked my outputs, drafted the README |
 | Lab 6 (processes) | Claude (Claude Code) | explained the task, checked the evidence, drafted the README |
 | Ticket 2 (office spec) | Claude (Claude Code) | helped plan the four builds, checked compatibility and the budget arithmetic, drafted README, builds.md and budget.csv from the prices I found |
+| Tool of the Week (Wireshark) | Claude (Claude Code) | drafted the write-up from our slides |
 
 > Declaring this costs nothing. Not declaring it, when it comes up at the
 > defence, costs the assignment.
